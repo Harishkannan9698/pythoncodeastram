@@ -1,0 +1,78 @@
+// src/assets/iconMap.js
+
+/**
+ * Maps category keys, module names, or slugs to their SVG icon filenames.
+ * Located in `public/assets/icons/`.
+ */
+const iconMap = {
+  // Theme keys
+  essentials: 'essentials.svg',
+  data_structures: 'data_structures.svg',
+  control_computation: 'control_computation.svg',
+  text_localization: 'text_localization.svg',
+  io_formats: 'io_formats.svg',
+  networking: 'networking.svg',
+  web_server: 'web_server.svg',
+  database: 'database.svg',
+  concurrency_async: 'concurrency_async.svg',
+  automation_devops: 'automation_devops.svg',
+  pandas: 'pandas.svg',
+  numpy: 'numpy.svg',
+  matplotlib: 'matplotlib.svg',
+  scikit_learn: 'scikit_learn.svg',
+  tensorflow: 'tensorflow.svg',
+  pytorch: 'pytorch.svg',
+  transformers: 'transformers.svg',
+  opencv: 'opencv.svg',
+  image_manipulation: 'image_manipulation.svg',
+  web: 'web.svg',
+  web_scraping: 'web_scraping.svg',
+  standard_library: 'standard_library.svg',
+  tools_testing: 'tools_testing.svg',
+
+  // Category name slugs (Universal, Python, JavaScript, and Java)
+  variables: 'variables.svg',
+  variables_and_types: 'variables.svg',
+  basics_and_types: 'variables.svg',
+  text: 'text.svg',
+  math: 'math.svg',
+  logic: 'logic.svg',
+  operators_and_logic: 'logic.svg',
+  loops: 'loops.svg',
+  control_and_loops: 'loops.svg',
+  if_else: 'if_else.svg',
+  functions: 'functions.svg',
+  functions_and_scope: 'functions.svg',
+  methods: 'functions.svg',
+  methods_and_functions: 'functions.svg',
+  sorting: 'sorting.svg',
+  lists: 'lists.svg',
+  arrays_and_methods: 'lists.svg',
+  arrays_and_lists: 'lists.svg',
+  dictionaries: 'dicts.svg',
+  dicts: 'dicts.svg',
+  objects_and_json: 'dicts.svg',
+  sets: 'sets.svg',
+  maps_and_sets: 'sets.svg',
+  classes: 'classes.svg',
+  oop_and_classes: 'classes.svg',
+  files: 'files.svg',
+  console_and_io: 'io_formats.svg',
+  console_and_i_and_o: 'io_formats.svg',
+  io_and_system: 'io_formats.svg',
+  i_and_o_and_system: 'io_formats.svg',
+  async_and_exceptions: 'concurrency_async.svg',
+  exceptions_and_utilities: 'tools_testing.svg',
+  tools: 'tools.svg',
+  graphics: 'graphics.svg',
+  comprehensions: 'comprehensions.svg',
+  data_structures_and_shapes: 'data_structures.svg',
+  control_and_computation: 'control_computation.svg',
+  text_and_localization: 'text_localization.svg',
+  io_and_formats: 'io_formats.svg',
+  concurrency_and_async: 'concurrency_async.svg',
+  automation_and_devops: 'automation_devops.svg',
+  tools_and_testing: 'tools_testing.svg'
+};
+
+export default iconMap;

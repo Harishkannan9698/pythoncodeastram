@@ -1,0 +1,827 @@
+/* ==========================================================================
+   INTERACTIVE TUTORIALS & GUIDED WALKTHROUGH STYLES
+   ========================================================================== */
+
+/* === Guided Walkthrough Panel (IDE Floating / Docked) === */
+.walkthrough-guide-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  width: 440px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 120px);
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+  color: #f8fafc;
+  font-family: inherit;
+}
+
+[data-theme="light"] .walkthrough-guide-panel {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  color: #0f172a;
+}
+
+/* === Walkthrough Header === */
+.walkthrough-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  gap: 12px;
+}
+
+[data-theme="light"] .walkthrough-header {
+  border-bottom-color: #e2e8f0;
+  background: #f8fafc;
+}
+
+.walkthrough-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.walkthrough-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #38bdf8;
+}
+
+.walkthrough-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+
+[data-theme="light"] .walkthrough-title {
+  color: #0f172a;
+}
+
+.walkthrough-window-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.walkthrough-ctrl-icon-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.walkthrough-ctrl-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.walkthrough-ctrl-icon-btn.close:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+/* === Stage Tracker === */
+.walkthrough-stage-tracker {
+  padding: 10px 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.walkthrough-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.walkthrough-step-counter strong {
+  color: #38bdf8;
+}
+
+.walkthrough-pct-counter {
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+.walkthrough-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+[data-theme="light"] .walkthrough-progress-track {
+  background: #e2e8f0;
+}
+
+.walkthrough-progress-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 8px;
+  transition: width 0.25s ease;
+}
+
+.walkthrough-step-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.walkthrough-step-dot {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.walkthrough-step-dot.active {
+  background: #38bdf8;
+  height: 3px;
+}
+
+.walkthrough-step-dot.completed {
+  background: #22c55e;
+}
+
+/* === Walkthrough Body === */
+.walkthrough-body {
+  padding: 14px 18px;
+  overflow-y: auto;
+  max-height: 360px;
+  flex: 1;
+}
+
+.walkthrough-body::-webkit-scrollbar {
+  width: 4px;
+}
+.walkthrough-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+.walkthrough-step-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Objective Card */
+.walkthrough-objective-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.walkthrough-objective-icon {
+  font-size: 1rem;
+  color: #38bdf8;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.walkthrough-objective-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.walkthrough-objective-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #38bdf8;
+}
+
+.walkthrough-objective-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+[data-theme="light"] .walkthrough-objective-desc {
+  color: #1e293b;
+}
+
+/* Instructions Card */
+.walkthrough-instruction-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+[data-theme="light"] .walkthrough-instruction-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.walkthrough-step-headline {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+[data-theme="light"] .walkthrough-step-headline {
+  color: #0f172a;
+}
+
+.walkthrough-instruction-text {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+[data-theme="light"] .walkthrough-instruction-text {
+  color: #475569;
+}
+
+/* Concept Accordion */
+.walkthrough-concept-accordion {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.walkthrough-concept-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: none;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.walkthrough-concept-toggle:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.walkthrough-concept-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.walkthrough-concept-icon {
+  color: #facc15;
+}
+
+.walkthrough-concept-body {
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.walkthrough-concept-text {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+/* Expected Outcome Card */
+.walkthrough-outcome-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: #86efac;
+}
+
+.walkthrough-outcome-icon {
+  color: #4ade80;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+/* === Controls Footer === */
+.walkthrough-footer {
+  padding: 10px 18px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.walkthrough-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.walkthrough-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+
+.walkthrough-ctrl-btn.secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+.walkthrough-ctrl-btn.secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.walkthrough-ctrl-btn.secondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.walkthrough-ctrl-btn.primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  margin-left: auto;
+}
+
+.walkthrough-ctrl-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+.walkthrough-ctrl-btn.finish {
+  background: #16a34a;
+  border-color: #22c55e;
+  color: #ffffff;
+  margin-left: auto;
+}
+
+.walkthrough-ctrl-btn.finish:hover {
+  background: #15803d;
+}
+
+.ctrl-kbd {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  font-size: 0.65rem;
+  padding: 1px 4px;
+  font-family: inherit;
+  color: inherit;
+}
+
+.ctrl-kbd.primary {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* === Compact Docked Tutorial Bar === */
+.walkthrough-compact-bar {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  color: #ffffff;
+}
+
+.compact-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.compact-icon {
+  font-size: 0.95rem;
+  color: #38bdf8;
+}
+
+.compact-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.compact-step-pill {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.compact-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.compact-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s;
+}
+
+.compact-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.compact-btn.primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.compact-btn.finish {
+  background: #16a34a;
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+.compact-btn.close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+/* === Tutorials Hub Modal === */
+.tutorials-hub-modal {
+  background: var(--surface-1, #13202e);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 980px;
+  height: 84vh;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  color: var(--text, #f8fafc);
+}
+
+[data-theme="light"] .tutorials-hub-modal {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+  color: #0f172a;
+}
+
+.tutorials-hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.tutorials-hub-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.tutorials-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.tutorial-mission-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.15s ease;
+}
+
+[data-theme="light"] .tutorial-mission-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.tutorial-mission-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.tutorial-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tutorial-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tutorial-stages-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+}
+
+.tutorial-mission-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+[data-theme="light"] .tutorial-mission-title {
+  color: #0f172a;
+}
+
+.tutorial-goals-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.goals-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.tutorial-goals-preview ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tutorial-goals-preview li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+.goal-check-icon {
+  color: #38bdf8;
+  font-size: 0.85rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.tutorial-card-footer {
+  margin-top: 16px;
+}
+
+.tutorial-start-mission-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #2563eb;
+  border: 1px solid #3b82f6;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tutorial-start-mission-btn:hover {
+  background: #1d4ed8;
+}
+
+/* === Tutorial Completion Modal === */
+.walkthrough-completion-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 29, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 20px;
+}
+
+.walkthrough-completion-modal {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 28px 24px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+}
+
+.completion-icon-wrap {
+  font-size: 2.5rem;
+  color: #4ade80;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.walkthrough-completion-modal h2 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.completion-subtitle {
+  margin: 0 0 18px;
+  font-size: 0.86rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.completion-summary-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.completion-summary-card h4 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.completion-summary-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.completion-summary-card li {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-check-icon {
+  color: #4ade80;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.completion-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.completion-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.completion-btn.primary {
+  background: #2563eb;
+  border: 1px solid #3b82f6;
+  color: #ffffff;
+}
+
+.completion-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+.completion-btn.secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+.completion-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+/* === Glowing Target Highlight on Blockly Workspace === */
+.tutorial-highlight {
+  animation: targetBlockPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes targetBlockPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85));
+  }
+}

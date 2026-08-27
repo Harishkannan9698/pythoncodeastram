@@ -1,0 +1,174 @@
+/* src/styles/theme_variables.css */
+
+/* =========================================================================
+   LIGHT MODE: Calibrated for zero eye-strain (Soft Porcelain, Slate & Glass)
+   ========================================================================= */
+:root, [data-theme="light"] {
+  /* Brand Accent Tokens */
+  --primary-500: #2563eb;   /* Modern Royal Indigo-Blue */
+  --primary-600: #1d4ed8;
+  --accent-500: #f59e0b;    /* Warm Amber Gold */
+  --accent-600: #d97706;
+
+  /* Surfaces & Backgrounds */
+  --bg-0: #f8fafc;          /* Calibrated soft porcelain slate workspace */
+  --surface-1: #ffffff;     /* Elevated crisp card surface */
+  --muted-1: #f1f5f9;       /* Neutral zinc/slate sidebar & sub-panels */
+  
+  /* Typography Tokens */
+  --text: #0f172a;          /* Slate 900 primary text */
+  --muted-text: #64748b;    /* Slate 500 secondary text */
+  --text-dark: #0f172a;
+  --text-white: #ffffff;
+
+  /* Status Colors */
+  --success: #10b981;
+  --danger: #ef4444;
+  --info: #0284c7;
+
+  /* Elevation, Focus, Borders */
+  --focus-ring: rgba(37, 99, 235, 0.25);
+  --shadow-1: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.12);
+
+  /* Code & Editor Panels */
+  --editor-bg: #f8fafc;
+  --editor-gutter: #e2e8f0;
+  --editor-cursor: #2563eb;
+  --editor-selection: rgba(37, 99, 235, 0.12);
+
+  /* App Workspace & Sidebar */
+  --workspace-bg: var(--bg-0);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted-text);
+  
+  /* Toolbox */
+  --toolbox-bg: #f8fafc;
+  --toolbox-fg: #1e293b;
+  --toolbox-pod-bg: rgba(15, 23, 42, 0.05);
+  --toolbox-icon-filter: none;
+  --toolbox-border: #e2e8f0;
+  --toolbox-hover-bg: rgba(37, 99, 235, 0.06);
+  --toolbox-selected-bg: rgba(37, 99, 235, 0.10);
+
+  /* Modern Frosted Header Bar */
+  --toolbar-bg: rgba(255, 255, 255, 0.88);
+  --toolbar-text: #0f172a;
+  --toolbar-border: #e2e8f0;
+  --panel-bg: var(--surface-1);
+  --panel-border: #e2e8f0;
+
+  /* Control Capsule (Pill Bar) */
+  --capsule-bg-color: rgba(241, 245, 249, 0.90);
+  --capsule-border-color: rgba(203, 213, 225, 0.80);
+  --capsule-divider-glow: rgba(203, 213, 225, 0.90);
+  --toolbar-icon-color: #334155;
+  --button-hover-glow: rgba(37, 99, 235, 0.15);
+
+  /* Alpha Helpers */
+  --primary-a04: rgba(37, 99, 235, 0.04);
+  --primary-a08: rgba(37, 99, 235, 0.08);
+  --primary-a12: rgba(37, 99, 235, 0.12);
+  --primary-a16: rgba(37, 99, 235, 0.16);
+  --primary-a30: rgba(37, 99, 235, 0.30);
+  --accent-a15: rgba(245, 158, 11, 0.15);
+}
+
+/* =========================================================================
+   DARK MODE: Calibrated for deep focus (Obsidian, Midnight & Neon Glass)
+   ========================================================================= */
+[data-theme="dark"] {
+  /* Brand Accent Tokens */
+  --primary-500: #3b82f6;   /* Electric Sapphire */
+  --primary-600: #60a5fa;
+  --accent-500: #fbbf24;    /* Warm Amber */
+  --accent-600: #f59e0b;
+
+  /* Surfaces & Backgrounds */
+  --bg-0: #090d16;          /* Deep Obsidian dark */
+  --surface-1: #0f172a;     /* Midnight Slate 900 */
+  --muted-1: #0d1527;       /* Dark Indigo sub-surface */
+
+  /* Typography Tokens */
+  --text: #f8fafc;          /* Slate 50 primary text */
+  --muted-text: #94a3b8;    /* Slate 400 secondary text */
+  --text-dark: #0f172a;
+  --text-white: #ffffff;
+
+  /* Status Colors */
+  --success: #34d399;
+  --danger: #f87171;
+  --info: #38bdf8;
+
+  /* Elevation, Focus, Borders */
+  --focus-ring: rgba(59, 130, 246, 0.35);
+  --shadow-1: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+  /* Code & Editor Panels */
+  --editor-bg: #090d16;
+  --editor-gutter: rgba(255, 255, 255, 0.08);
+  --editor-cursor: #fbbf24;
+  --editor-selection: rgba(59, 130, 246, 0.25);
+
+  /* App Workspace & Sidebar */
+  --workspace-bg: var(--bg-0);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted-text);
+
+  /* Toolbox */
+  --toolbox-bg: #0b111e;
+  --toolbox-fg: #f8fafc;
+  --toolbox-pod-bg: rgba(255, 255, 255, 0.07);
+  --toolbox-icon-filter: brightness(0) invert(1);
+  --toolbox-border: rgba(255, 255, 255, 0.08);
+  --toolbox-hover-bg: rgba(255, 255, 255, 0.06);
+  --toolbox-selected-bg: rgba(59, 130, 246, 0.18);
+
+  /* Modern Frosted Header Bar */
+  --toolbar-bg: rgba(9, 13, 22, 0.85);
+  --toolbar-text: #f8fafc;
+  --toolbar-border: rgba(255, 255, 255, 0.08);
+  --panel-bg: var(--surface-1);
+  --panel-border: rgba(255, 255, 255, 0.08);
+
+  /* Control Capsule (Pill Bar) */
+  --capsule-bg-color: rgba(15, 23, 42, 0.80);
+  --capsule-border-color: rgba(255, 255, 255, 0.10);
+  --capsule-divider-glow: rgba(255, 255, 255, 0.12);
+  --toolbar-icon-color: #e2e8f0;
+  --button-hover-glow: rgba(59, 130, 246, 0.25);
+
+  /* Alpha Helpers */
+  --primary-a04: rgba(59, 130, 246, 0.04);
+  --primary-a08: rgba(59, 130, 246, 0.08);
+  --primary-a12: rgba(59, 130, 246, 0.12);
+  --primary-a16: rgba(59, 130, 246, 0.16);
+  --primary-a30: rgba(59, 130, 246, 0.30);
+  --accent-a15: rgba(251, 191, 36, 0.15);
+}
+
+/* Syntax Highlighting Tokens */
+:root, [data-theme="light"] {
+  --syntax-comment: #94a3b8;
+  --syntax-punctuation: #64748b;
+  --syntax-tag: #e11d48;
+  --syntax-number: #d97706;
+  --syntax-string: #059669;
+  --syntax-operator: #2563eb;
+  --syntax-keyword: #7c3aed;
+  --syntax-function: #2563eb;
+  --syntax-variable: #0f172a;
+}
+
+[data-theme="dark"] {
+  --syntax-comment: #64748b;
+  --syntax-punctuation: #94a3b8;
+  --syntax-tag: #f43f5e;
+  --syntax-number: #fbbf24;
+  --syntax-string: #34d399;
+  --syntax-operator: #60a5fa;
+  --syntax-keyword: #c084fc;
+  --syntax-function: #38bdf8;
+  --syntax-variable: #f8fafc;
+}

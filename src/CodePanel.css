@@ -1,0 +1,319 @@
+/* ==========================================================================
+   MODERN FLOATING CODE PANEL STYLES
+   ========================================================================== */
+
+/* Main Code Panel Container */
+.code-panel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 440px;
+  max-width: calc(100vw - 320px);
+  background: var(--surface-1, #0f172a);
+  border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.12));
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 1px 1px rgba(255, 255, 255, 0.05);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 105px);
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease;
+  transform: translateX(0);
+  opacity: 1;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+[data-theme="light"] .code-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #cbd5e1;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.code-panel.collapsed {
+  transform: translateX(calc(100% + 32px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Header Section */
+.code-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 2;
+}
+
+[data-theme="light"] .code-panel-header {
+  background: rgba(241, 245, 249, 0.8);
+  border-bottom-color: #e2e8f0;
+}
+
+/* Title & Language Badge */
+.code-panel-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.code-panel-lang-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.code-panel-lang-badge.python {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.code-panel-lang-badge.javascript {
+  background: rgba(250, 204, 21, 0.15);
+  color: #facc15;
+  border: 1px solid rgba(250, 204, 21, 0.3);
+}
+
+.code-panel-lang-badge.java {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+[data-theme="light"] .code-panel-lang-badge.python {
+  background: #e0f2fe;
+  color: #0284c7;
+  border-color: #bae6fd;
+}
+
+[data-theme="light"] .code-panel-lang-badge.javascript {
+  background: #fef9c3;
+  color: #ca8a04;
+  border-color: #fef08a;
+}
+
+[data-theme="light"] .code-panel-lang-badge.java {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.code-panel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.code-panel-lang-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text, #ffffff);
+  line-height: 1.2;
+}
+
+.code-panel-filename {
+  font-size: 0.72rem;
+  font-family: var(--font-mono, monospace);
+  color: var(--muted-text, #94a3b8);
+  line-height: 1;
+}
+
+/* Action Button Pod */
+.code-panel-action-pod {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+[data-theme="light"] .code-panel-action-pod {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.code-panel-action-pod .action-btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--muted-text, #94a3b8);
+  font-size: 0.95rem;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.code-panel-action-pod .action-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+[data-theme="light"] .code-panel-action-pod .action-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.code-panel-action-pod .action-btn.run {
+  color: #38bdf8;
+}
+
+[data-theme="light"] .code-panel-action-pod .action-btn.run {
+  color: #0284c7;
+}
+
+.code-panel-action-pod .action-btn.run:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.15);
+}
+
+[data-theme="light"] .code-panel-action-pod .action-btn.run:hover:not(:disabled) {
+  background: #e0f2fe;
+}
+
+.code-panel-action-pod .action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Code Content Area */
+.code-content-wrapper {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 180px;
+  background: var(--editor-bg, #0b1220);
+}
+
+[data-theme="light"] .code-content-wrapper {
+  background: #f8fafc;
+}
+
+.code-editor {
+  min-height: 100%;
+  color: var(--text, #e2e8f0);
+}
+
+[data-theme="light"] .code-editor {
+  color: #1e293b;
+}
+
+/* Empty State */
+.code-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  gap: 8px;
+  color: var(--muted-text, #94a3b8);
+}
+
+.empty-state-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+[data-theme="light"] .empty-state-icon {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+}
+
+.empty-state-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text, #f1f5f9);
+}
+
+[data-theme="light"] .empty-state-title {
+  color: #334155;
+}
+
+.empty-state-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  max-width: 260px;
+}
+
+/* Syntax Highlighting Prism Overrides */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #64748b;
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #94a3b8;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol {
+  color: #f59e0b;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin {
+  color: #10b981;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #38bdf8;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #a855f7;
+}
+
+.token.function,
+.token.class-name {
+  color: #ec4899;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #f97316;
+}

@@ -1,0 +1,60 @@
+/* src/styles/custom-accordion.css */
+
+/* --- Custom Accordion Category Styling --- */
+.custom-category-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 8px 12px !important;
+  margin: 4px 4px !important;
+  background: transparent;
+  color: var(--text-white, #FFFFFF) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 14.5px !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.4 !important;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.custom-category-row .blocklyTreeLabel {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  color: #FFFFFF !important;
+}
+
+.custom-category-row:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  transform: translateX(3px);
+  border: none !important;
+}
+
+.custom-category-row:hover .blocklyTreeLabel {
+  color: #FFFFFF !important;
+}
+
+.blocklyTreeRow.blocklyTreeSelected.custom-category-row {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+
+.blocklyTreeRow.blocklyTreeSelected.custom-category-row .blocklyTreeLabel {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* Hide default arrow icon from accordion plugin if present */
+.custom-category-icon-container {
+  display: none !important;
+}
